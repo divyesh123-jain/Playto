@@ -1,0 +1,15 @@
+from django.contrib import admin
+from django.http import JsonResponse
+from django.urls import include, path
+
+
+def healthcheck(_request):
+    return JsonResponse({"status": "ok"})
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("health/", healthcheck),
+    path("api/v1/merchants/", include("merchants.urls")),
+    path("api/v1/payouts/", include("payouts.urls")),
+    path("api/v1/transactions/", include("ledger.urls")),
+]
