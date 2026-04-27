@@ -141,9 +141,9 @@ What each test does:
 
 ## Deployment
 
-- Backend + worker: Railway
+- Backend + worker: Render (single Web Service running gunicorn and the Huey worker side by side via `start.sh`, so they share the same SQLite queue file)
 - Frontend: Vercel
-- Database: Supabase
+- Database: Supabase (Postgres)
 
 Live URLs will be added here once the deploy is up.
 
