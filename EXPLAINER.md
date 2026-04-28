@@ -285,3 +285,4 @@ Fix: pass the stable `useCallback`-wrapped function directly: `usePolling(fetchM
   - When the worker hits the 10% branch, it schedules a `retry_stuck_payout` task with `delay=30`. This fires at exactly +30s.
   - There's also a periodic `reap_stuck_payouts` task that runs every minute as a backstop, in case the worker dies before the scheduled retry runs.
 - Retry policy: max 3 attempts, exponential backoff (2s / 4s / 8s) via `next_retry_at`. After 3, the payout transitions to `failed` and the held funds release back to available.
+- Deployment note: on Render free tier, I run API + Huey worker in one service (`start.sh`) so both processes share the same local Huey SQLite queue file.

@@ -144,6 +144,21 @@ What each test does:
 - Backend + worker: Render (single Web Service running gunicorn and the Huey worker side by side via `start.sh`, so they share the same SQLite queue file)
 - Frontend: Vercel
 - Database: Supabase (Postgres)
+- Backend live URL: `https://playto-gyuz.onrender.com`
+- Frontend live URL: `https://playto-nu.vercel.app`
 
-Live URLs will be added here once the deploy is up.
+Render service settings used:
+- Root directory: `backend`
+- Build command: `pip install -r requirements.txt`
+- Start command: `bash start.sh`
+
+Render environment variables used:
+- `DATABASE_URL` (Supabase Postgres URL)
+- `SECRET_KEY` (Django secret)
+- `DEBUG=False`
+- `ALLOWED_HOSTS=.onrender.com`
+- `CORS_ALLOWED_ORIGINS=https://playto-nu.vercel.app,http://localhost:3000,http://127.0.0.1:3000`
+
+Deployment tradeoff:
+- For free-tier simplicity, API and worker run in one Render service so both processes share the same local Huey SQLite queue file. In production, this should be split into separate services with a shared queue backend (for example, Redis).
 
